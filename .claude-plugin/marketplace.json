@@ -1,0 +1,24 @@
+{
+  "name": "mattpocock",
+  "owner": {
+    "name": "Matt Pocock",
+    "url": "https://www.aihero.dev"
+  },
+  "description": "Matt Pocock 面向真实工程工作的技能集，以可安装的 Claude Code 插件形式提供。",
+  "plugins": [
+    {
+      "name": "mattpocock-skills",
+      "source": "./",
+      "version": "1.3.2",
+      "description": "Matt Pocock 面向真实工程的 agent（智能体）技能集，包含连环追问（grilling）、spec（需求规格）与 ticket（任务单）流程、TDD（测试驱动开发）、代码评审、领域建模等。",
+      "category": "engineering",
+      "keywords": [
+        "engineering",
+        "skills",
+        "tdd",
+        "code-review",
+        "grilling"
+      ]
+    }
+  ]
+}
