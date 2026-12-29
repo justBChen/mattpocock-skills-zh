@@ -5,21 +5,21 @@
 ## 模板
 
 ```md
-# Mission: {Topic}
+# 学习任务：{主题}
 
-## Why
-{1-3 sentences. The concrete real-world goal the user is chasing. What changes in their life or work when they have this skill? Avoid abstract framings like "to understand X"; push for the underlying outcome.}
+## 为什么
+{1 到 3 句话。用户在追的具体现实目标。学会这项技能后，他的生活或工作会发生什么变化？避免"为了搞懂 X"这类抽象说法；追问底下的实际结果。}
 
-## Success looks like
-- {A specific, observable thing the user will be able to do}
-- {Another specific thing}
-- {…}
+## 学成的样子
+- {用户将能做到的一件具体、可观察的事}
+- {另一件具体的事}
+- {……}
 
-## Constraints
-- {Time, budget, prior commitments, learning preferences, anything that bounds the approach}
+## 约束
+- {时间、预算、已有安排、学习偏好，任何限制做法的条件}
 
-## Out of scope
-- {Adjacent topics the user explicitly does not want to chase right now, protecting the zone of proximal development}
+## 范围外
+- {用户明确表示现在不想追的相邻主题，用来保护最近发展区}
 ```
 
 ## 规则

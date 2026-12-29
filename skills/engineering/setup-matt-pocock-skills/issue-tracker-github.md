@@ -42,9 +42,9 @@ GitHub 的 issue 和 PR 共用同一个编号空间，所以光秃秃的 `#42` �
 
 供 `/wayfinder` 使用。**地图**是一个 issue，**子** issue 是它的工单。
 
-- **地图**：一个打了 `wayfinder:map` 标签的 issue，正文承载 Notes / Decisions-so-far / Fog 三部分。`gh issue create --label wayfinder:map`。
+- **地图**：一个打了 `wayfinder:map` 标签的 issue，正文承载备注 / 已做的决定 / 尚未明确三部分。`gh issue create --label wayfinder:map`。
 - **子工单**：一个 issue，以 GitHub 子 issue 的形式挂到地图上（见**把一个 issue 设为父 issue 的子 issue**）。子 issue 功能没开时，把子工单加进地图正文的任务列表，并在子工单正文顶部写 `Part of #<map>`。标签：`wayfinder:<type>`（`research` / `prototype` / `grilling` / `task`）。认领之后，工单指派给主导的开发者。
 - **阻塞**：见约定一节的**阻塞关系（Blocking）**。
 - **前沿查询**：列出地图的未关闭子 issue 中没有指派人、也没有未关闭阻塞方的那些，按地图顺序排；第一个中选。`gh api --paginate repos/{owner}/{repo}/issues/<map>/sub_issues --jq '.[] | select(.state == "open" and (.assignees | length) == 0 and .issue_dependencies_summary.blocked_by == 0) | "#\(.number) \(.title)"'`。子 issue 不可用时，改从地图的任务列表里读子工单，并剔除有指派人的、或 `Blocked by` 行里有未关闭 issue 的。
 - **认领**：`gh issue edit <n> --add-assignee @me`，这是本次会话的第一笔写操作。
-- **办结**：`gh issue comment <n> --body "<answer>"`，然后 `gh issue close <n>`，再在地图的 `## Decisions so far` 标题下加一条上下文指针（要点加链接）。
+- **办结**：`gh issue comment <n> --body "<answer>"`，然后 `gh issue close <n>`，再在地图的 `## 已做的决定` 标题下加一条上下文指针（要点加链接）。

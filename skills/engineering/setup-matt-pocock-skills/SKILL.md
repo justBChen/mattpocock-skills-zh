@@ -21,7 +21,7 @@ disable-model-invocation: true
 查看当前仓库，弄清它的初始状态。有什么读什么，不要假设：
 
 - `git remote -v` 和 `.git/config`：这是 GitHub 仓库吗？是哪一个？
-- 仓库根目录的 `AGENTS.md` 和 `CLAUDE.md`：存在吗？其中一个里已经有 `## Agent skills` 小节了吗？
+- 仓库根目录的 `AGENTS.md` 和 `CLAUDE.md`：存在吗？其中一个里已经有 `## 智能体技能` 小节了吗？
 - 仓库根目录的 `GLOSSARY.md` 和 `GLOSSARY-MAP.md`，以及旧命名 `CONTEXT.md` / `CONTEXT-MAP.md`。如果旧命名文件存在、并且内容是领域术语表（而不是 `CLAUDE.md` 链接的那个代理上下文文件），主动提出用 `git mv` 把它改成 `GLOSSARY` 命名，并在 `docs/agents/domain.md` 里改写这些名字。
 - `docs/adr/` 和任何 `src/*/docs/adr/` 目录
 - `docs/agents/`：这个技能之前的输出已经存在了吗？
@@ -66,7 +66,7 @@ GitHub 或 GitLab 跟踪器需要一个能连上的仓库。用户选了其中�
 
 给用户看一份草稿，包括：
 
-- 要加进 `CLAUDE.md` / `AGENTS.md`（选哪个见第 4 步的规则）的 `## Agent skills` 块
+- 要加进 `CLAUDE.md` / `AGENTS.md`（选哪个见第 4 步的规则）的 `## 智能体技能` 块
 - `docs/agents/issue-tracker.md`、`docs/agents/domain.md`、`docs/agents/triage-labels.md` 的内容（最后一个只在 `triage` 装了的时候有）
 
 写入之前允许用户修改。
@@ -81,29 +81,29 @@ GitHub 或 GitLab 跟踪器需要一个能连上的仓库。用户选了其中�
 
 `CLAUDE.md` 已存在时绝不新建 `AGENTS.md`（反之亦然）；永远编辑已有的那个。
 
-选定文件里已有 `## Agent skills` 块时，就地更新其内容，不要追加重复块。不要覆盖用户对周边小节的修改。
+选定文件里已有 `## 智能体技能` 块时，就地更新其内容，不要追加重复块。不要覆盖用户对周边小节的修改。
 
 块内容：
 
 ```markdown
-## Agent skills
+## 智能体技能
 
-### Issue tracker
+### Issue 跟踪器
 
-[one-line summary of where issues are tracked]. See `docs/agents/issue-tracker.md`.
+[一行摘要：issue 跟踪在哪里]。见 `docs/agents/issue-tracker.md`。
 
-### Triage labels
+### Triage 标签
 
-[one-line summary of the label vocabulary]. See `docs/agents/triage-labels.md`.
+[一行摘要：标签词汇表]。见 `docs/agents/triage-labels.md`。
 
-### Domain docs
+### 领域文档
 
-[one-line summary of layout: "single-context" or "multi-context"]. See `docs/agents/domain.md`.
+[一行摘要：布局，「单上下文」还是「多上下文」]。见 `docs/agents/domain.md`。
 ```
 
-GitLab 场景下，`### Issue tracker` 的摘要末尾加一句："用 `pr` 技能编写合并请求（MR）描述。"
+GitLab 场景下，`### Issue 跟踪器` 的摘要末尾加一句："用 `pr` 技能编写合并请求（MR）描述。"
 
-只有 `triage` 装了、B 部分跑过，才写入 `### Triage labels` 子块和 `docs/agents/triage-labels.md`。没装时两者都省略。
+只有 `triage` 装了、B 部分跑过，才写入 `### Triage 标签` 子块和 `docs/agents/triage-labels.md`。没装时两者都省略。
 
 B 部分在 GitHub 或 GitLab 上跑过时，为跟踪器缺少的每个已配置标签执行创建（`gh label create` / `glab label create`）。
 

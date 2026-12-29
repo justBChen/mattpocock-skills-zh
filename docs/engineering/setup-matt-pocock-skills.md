@@ -21,7 +21,7 @@
 | `issue-tracker.md` | `docs/agents/` |
 | `domain.md` | `docs/agents/` |
 | `triage-labels.md` | `docs/agents/`，仅当 `triage` 技能已安装 |
-| 一个 `## Agent skills` 区块 | `CLAUDE.md` 和 `AGENTS.md` 里已存在的那一个 |
+| 一个 `## 智能体技能` 区块 | `CLAUDE.md` 和 `AGENTS.md` 里已存在的那一个 |
 
 这些全部作为 markdown 提交。没有用户级或全局模式。配置住在仓库里，所以每个仓库有自己的那份。
 
@@ -60,7 +60,7 @@ v1.1 之后的直接答案是需要。技能自己的收尾留言更宽松，它
 
 **它写了 `CLAUDE.md`，但我用的是 Codex。**
 
-这是已知缺口，还开着。文件选择规则是"`CLAUDE.md` 存在就编辑它，否则编辑 `AGENTS.md`"。它检查的是哪个文件存在，不是哪个 [harness](https://www.aihero.dev/ai-coding-dictionary/harness)（运行代理的工具环境）在运行。在一个留着 Claude Code 时代 `CLAUDE.md` 的仓库里，技能把它的 `## Agent skills` 区块写进一个 Codex 从不读的文件。用户有两个绕法：手工把区块挪到 `AGENTS.md`，或者把 `AGENTS.md` 当作正本、让 `CLAUDE.md` 只留一行指向它。两个文件都不存在时，技能会问你要建哪个，而不是自己挑。这让一些期待它自己做决定的人困惑。
+这是已知缺口，还开着。文件选择规则是"`CLAUDE.md` 存在就编辑它，否则编辑 `AGENTS.md`"。它检查的是哪个文件存在，不是哪个 [harness](https://www.aihero.dev/ai-coding-dictionary/harness)（运行代理的工具环境）在运行。在一个留着 Claude Code 时代 `CLAUDE.md` 的仓库里，技能把它的 `## 智能体技能` 区块写进一个 Codex 从不读的文件。用户有两个绕法：手工把区块挪到 `AGENTS.md`，或者把 `AGENTS.md` 当作正本、让 `CLAUDE.md` 只留一行指向它。两个文件都不存在时，技能会问你要建哪个，而不是自己挑。这让一些期待它自己做决定的人困惑。
 
 **它没有创建我的 triage 标签。**
 
@@ -84,11 +84,11 @@ v1.1 之后的直接答案是需要。技能自己的收尾留言更宽松，它
 ## 正常工作的表现
 
 - `docs/agents/issue-tracker.md` 和 `docs/agents/domain.md` 存在，装了 `triage` 的话 `triage-labels.md` 也存在。
-- 你的 harness 会读的那个指令文件里出现一个 `## Agent skills` 小节，用一行摘要分别指向那些文件。
+- 你的 harness 会读的那个指令文件里出现一个 `## 智能体技能` 小节，用一行摘要分别指向那些文件。
 - 它提议的跟踪器和你用的远程匹配，标签字符串和你跟踪器里存在的标签匹配。
 - 之后，`/to-tickets` 发布时不再问你 issue 放在哪，`/triage` 套用标签而不是发明标签。
 - 技能文件本身没有任何变化。如果 setup 改了一个 `SKILL.md`，说明出了问题。
 
 ## 它在体系中的位置
 
-`setup-matt-pocock-skills` 是工程流程的**一次性设置**，是其他一切默认存在的前提，不是链条里的一步。它的邻居就是读它产出的那些技能：[triage](https://aihero.dev/skills-triage)，套用这里写下的标签词汇；[to-spec](https://aihero.dev/skills-to-spec) 和 [to-tickets](https://aihero.dev/skills-to-tickets)，往这里点名的跟踪器发布内容；[wayfinder](https://aihero.dev/skills-wayfinder)，读同一份跟踪器文件的 "Wayfinding operations" 一节，学会地图和子[工单](https://www.aihero.dev/ai-coding-dictionary/ticket)怎么存。[domain-modeling](https://aihero.dev/skills-domain-modeling) 之后会往 setup 记录的领域文档布局里填内容。它只在你定下一个词或一个决定时才创建 `GLOSSARY.md` 和 ADR，所以设置完之后仓库里没有领域文档是正常的。下一步该用哪个技能，[ask-matt](https://aihero.dev/skills-ask-matt) 在整套技能之上做路由。
+`setup-matt-pocock-skills` 是工程流程的**一次性设置**，是其他一切默认存在的前提，不是链条里的一步。它的邻居就是读它产出的那些技能：[triage](https://aihero.dev/skills-triage)，套用这里写下的标签词汇；[to-spec](https://aihero.dev/skills-to-spec) 和 [to-tickets](https://aihero.dev/skills-to-tickets)，往这里点名的跟踪器发布内容；[wayfinder](https://aihero.dev/skills-wayfinder)，读同一份跟踪器文件的「寻路操作」一节，学会地图和子[工单](https://www.aihero.dev/ai-coding-dictionary/ticket)怎么存。[domain-modeling](https://aihero.dev/skills-domain-modeling) 之后会往 setup 记录的领域文档布局里填内容。它只在你定下一个词或一个决定时才创建 `GLOSSARY.md` 和 ADR，所以设置完之后仓库里没有领域文档是正常的。下一步该用哪个技能，[ask-matt](https://aihero.dev/skills-ask-matt) 在整套技能之上做路由。

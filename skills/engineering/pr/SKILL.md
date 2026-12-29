@@ -12,31 +12,31 @@ metadata:
 写 PR 正文时使用这个模板：
 
 ```markdown
-## Summary
+## 摘要
 
-<diagram, diff-sketch, or tree>
+<图、diff 草图或树>
 
-## Evidence
+## 证据
 
-- **Before:** <screenshot/output/failing test run>
-  **After:** <screenshot/output/passing test run>
+- **Before:** <截图/输出/失败的测试运行>
+  **After:** <截图/输出/通过的测试运行>
 
-## Merge Danger
+## 合并风险
 
-**Door:** <one-way or two-way>
+**Door:** <单向或双向>
 
-<optional: description>
+<可选：说明>
 
-**Blast Radius:** <one-word description>
+**Blast Radius:** <一个词的描述>
 
-<optional: potential ramifications of merge>
+<可选：合并可能带来的影响>
 ```
 
 ## 各小节
 
 跳过一切开场白，文字要短。使用用户自己的领域语言，取自 `GLOSSARY.md`。
 
-### Summary（摘要）
+### 摘要（Summary）
 
 选能把关键点讲清楚的最小视图。
 
@@ -155,7 +155,7 @@ function expandSkill(command: string): string {
 
 这些形式你可以只用一种，也可以用几种，但不太可能全用上。自行判断，别让用户看不过来。
 
-### Evidence（证据）
+### 证据（Evidence）
 
 拿出改动确实有效的具体证据。要有改造前和改造后的对照。
 
@@ -163,7 +163,7 @@ function expandSkill(command: string): string {
 
 基于执行的证据是 A 级：测试结果、控制台输出。用伪代码展示那个先失败、后通过的具体测试。
 
-### Merge Danger（合并风险）
+### 合并风险（Merge Danger）
 
 说明这是一扇单向门（one-way door，不可回退）还是双向门（two-way door，可回退）。双向门可以退回来，单向门退不回来。回滚代价低的 PR 风险更低。涉及破坏性操作或难以逆转的决策的改动是单向门。
 

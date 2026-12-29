@@ -92,17 +92,17 @@ disable-model-invocation: true
 ## needs-info 模板
 
 ```markdown
-## Triage Notes
+## 分诊记录
 
 **What we've established so far:**
 
-- point 1
-- point 2
+- 要点 1
+- 要点 2
 
 **What we still need from you (@reporter):**
 
-- question 1
-- question 2
+- 问题 1
+- 问题 2
 ```
 
 把追问期间已解决的全部内容记到 "What we've established so far"（目前已确认的内容）下面，避免工作成果丢失。问题必须具体、可行动，不许写"请提供更多信息"。

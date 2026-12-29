@@ -5,28 +5,28 @@
 ## 结构
 
 ```md
-# {Topic} Resources
+# {主题}资源清单
 
-## Knowledge
+## 知识
 
-- [Book: _The Science and Practice of Strength Training_ by Zatsiorsky & Kraemer](https://example.com)
-  Foundational text on programming and adaptation. Use for: anything to do with periodisation, recovery, intensity zones.
-- [Article: "How Much Should I Train?" by Greg Nuckols (Stronger By Science)](https://example.com)
-  Evidence-based review of volume landmarks. Use for: weekly set targets per muscle group.
+- [书：_The Science and Practice of Strength Training_，Zatsiorsky 与 Kraemer 著](https://example.com)
+  训练编排与身体适应的奠基著作。用于：周期化、恢复、强度区间相关的一切内容。
+- [文章："How Much Should I Train?"，Greg Nuckols（Stronger By Science）](https://example.com)
+  基于证据的训练量参考值综述。用于：每个肌群的每周组数目标。
 
-## Wisdom (Communities)
+## 智慧（社区）
 
 - [r/weightroom](https://reddit.com/r/weightroom)
-  High-signal subreddit, moderated against bro-science. Use for: programme critique, plateau troubleshooting.
-- Local: Tuesday strength class at {gym name}
-  Use for: real-time coaching feedback on lifts.
+  信噪比高的 subreddit（Reddit 主题版块），对伪科学有严格审核。用于：训练计划点评、平台期排查。
+- 本地：{健身房名称} 的周二力量课
+  用于：对动作的实时教练反馈。
 ```
 
 ## 规则
 
 - **只收高可信度的来源。** 优先选一手资料、公认专家、经过同行评审的成果，以及管理严格的社区。如果某个资源是包装成教学内容的营销材料，不要收。
 - **每一条都写注释。** 光秃秃的链接放三个月就没用了。加一行说明：它讲什么、什么时候该用它。
-- **按 Knowledge / Wisdom 分组。** 与 [SKILL.md](./SKILL.md) 里的理念保持一致。一个资源只出现在其中一个分组里也没问题。
+- **按「知识」/「智慧」分组。** 与 [SKILL.md](./SKILL.md) 里的理念保持一致。一个资源只出现在其中一个分组里也没问题。
 - **明确列出缺口。** 如果学习任务需要的某个领域找不到好资源，就写一个 `## Gaps` 部分，列出缺什么。这会指导后续的资料搜集。
 - **狠心删减。** 被证明有误、内容太浅或偏离学习任务的资源要直接删掉，不要埋着。五个精准的来源好过三十个平庸的来源。
 - **记下社区偏好。** 如果用户表示不想加入社区，在这里注明，后续会话就不要再反复推荐。

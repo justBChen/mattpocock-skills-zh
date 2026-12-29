@@ -3,22 +3,22 @@
 ## 结构
 
 ```md
-# {Context Name}
+# {上下文名}
 
-{One or two sentence description of what this context is and why it exists.}
+{一两句话描述这个上下文是什么、为什么存在。}
 
-## Language
+## 语言
 
 **Order**:
-{A one or two sentence description of the term}
+{一两句对该术语的描述}
 _Avoid_: Purchase, transaction
 
 **Invoice**:
-A request for payment for an **Order**, sent to its **Customer** after delivery.
+交付后就一笔 **Order** 向其 **Customer** 发出的付款请求。
 _Avoid_: Bill, payment request
 
 **Customer**:
-A person or organization that places an **Order**.
+下达 **Order** 的个人或组织。
 _Avoid_: Client, buyer, account
 ```
 
@@ -37,19 +37,19 @@ _Avoid_: Client, buyer, account
 **多个上下文：**仓库根目录放一个 `GLOSSARY-MAP.md`，列出各上下文、它们的所在位置、以及它们之间的关系：
 
 ```md
-# Glossary Map
+# 术语表地图
 
-## Contexts
+## 上下文
 
-- [Ordering](./src/ordering/GLOSSARY.md): receives and tracks customer orders
-- [Billing](./src/billing/GLOSSARY.md): generates invoices and processes payments
-- [Fulfillment](./src/fulfillment/GLOSSARY.md): manages warehouse picking and shipping
+- [Ordering](./src/ordering/GLOSSARY.md)：接收并跟踪客户订单
+- [Billing](./src/billing/GLOSSARY.md)：生成发票并处理付款
+- [Fulfillment](./src/fulfillment/GLOSSARY.md)：管理仓库拣货与发货
 
-## Relationships
+## 关系
 
-- **Ordering → Fulfillment**: Ordering emits `OrderPlaced` events; Fulfillment consumes them to start picking
-- **Fulfillment → Billing**: Fulfillment emits `ShipmentDispatched` events; Billing consumes them to generate invoices
-- **Ordering ↔ Billing**: Shared types for `CustomerId` and `Money`
+- **Ordering → Fulfillment**：Ordering 发出 `OrderPlaced` 事件；Fulfillment 消费这些事件、开始拣货
+- **Fulfillment → Billing**：Fulfillment 发出 `ShipmentDispatched` 事件；Billing 消费这些事件、生成发票
+- **Ordering ↔ Billing**：共享 `CustomerId` 和 `Money` 类型
 ```
 
 技能自行推断适用哪种结构：

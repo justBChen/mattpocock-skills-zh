@@ -7,9 +7,9 @@
 ## 模板
 
 ```md
-# {Short title of what was learned or established}
+# {学到或确认了什么的一句话标题}
 
-{1-3 sentences: what was learned (or what prior knowledge was established), and why it matters for future sessions.}
+{1 到 3 句话：学到了什么（或确认了什么已有知识），以及它为什么对后续会话重要。}
 ```
 
 整个格式就这么多。一条学习记录可以只有一段话。它的价值在于记下**这件事现在已经确认**，以及**它为什么会改变接下来要教的内容**，而不是把各个栏目填满。

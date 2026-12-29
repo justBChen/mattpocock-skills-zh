@@ -42,28 +42,28 @@ disable-model-invocation: true
 ## 文件格式
 
 ```markdown
-# Working title
+# 暂定标题
 
-A first fragment lives here.
+第一个片段放在这里。
 
-It can be multiple paragraphs. It can include lists, code, quotes: whatever
-shape the fragment naturally takes.
-
----
-
-A second fragment.
+它可以是多段。可以包含列表、代码、引用：片段自然长成什么形状，
+就是什么形状。
 
 ---
 
-> A quoted line that the user wants to keep around.
-
-A reaction to it.
+第二个片段。
 
 ---
 
-- A cluster of related observations
-- That hang together by feel
-- And want to be near each other
+> 一句用户想留下来的引文。
+
+对它的一句反应。
+
+---
+
+- 一组相关的观察
+- 靠感觉聚在一起
+- 想彼此挨着
 ```
 
 片段之间用水平分隔线（`\n---\n`）隔开。正文里不加标题，不加标签，除了添加顺序之外不排任何顺序。

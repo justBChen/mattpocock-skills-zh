@@ -7,9 +7,9 @@ ADR（Architecture Decision Record，架构决定记录）放在 `docs/adr/`，�
 ## 模板
 
 ```md
-# {Short title of the decision}
+# {决定的一句话标题}
 
-{1-3 sentences: what's the context, what did we decide, and why.}
+{1 到 3 句话：背景是什么、我们决定了什么、为什么这么定。}
 ```
 
 就这么多。一份 ADR 可以只有一个段落。价值在于记下*做过*这个决定和*为什么*，不在于填满小节。

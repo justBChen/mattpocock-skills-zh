@@ -21,22 +21,20 @@
 文件应当用轻松、易读的风格来写，按短设计文档的写法，而不是数据库条目的写法。用段落、代码示例和例子把理由讲清楚，让第一次读到的人也能看明白、用得上。
 
 ```markdown
-# Dark Mode
+# 暗色模式
 
-This project does not support dark mode or user-facing theming.
+本项目不支持暗色模式，也不支持面向用户的主题化。
 
-## Why this is out of scope
+## 为什么在范围外
 
-The rendering pipeline assumes a single color palette defined in
-`ThemeConfig`. Supporting multiple themes would require:
+渲染管线假定只有一套调色板，定义在 `ThemeConfig` 里。支持多主题需要：
 
-- A theme context provider wrapping the entire component tree
-- Per-component theme-aware style resolution
-- A persistence layer for user theme preferences
+- 一个包住整个组件树、向下提供主题数据的 context provider
+- 每个组件各自做主题感知的样式解析
+- 一层持久化用户主题偏好的存储
 
-This is a significant architectural change that doesn't align with the
-project's focus on content authoring. Theming is a concern for downstream
-consumers who embed or redistribute the output.
+这是一次不小的架构改动，与本项目专注于内容创作的定位不符。主题化是
+下游使用者（嵌入或再分发输出的一方）该操心的事。
 
 ```ts
 // The current ThemeConfig interface is not designed for runtime switching:
@@ -46,11 +44,11 @@ interface ThemeConfig {
 }
 ```
 
-## Prior requests
+## 历史请求
 
-- #42: "Add dark mode support"
-- #87: "Night theme for accessibility"
-- #134: "Dark theme option"
+- #42："增加暗色模式支持"
+- #87："面向无障碍的夜间主题"
+- #134："暗色主题选项"
 ```
 
 ### 文件命名
@@ -77,7 +75,7 @@ interface ThemeConfig {
 
 维护者可能：
 
-- **确认**：新 issue 被追加到已有文件的 "Prior requests" 列表里，然后关闭
+- **确认**：新 issue 被追加到已有文件的 "历史请求" 列表里，然后关闭
 - **重新考虑**：删除或更新该范围外文件，issue 走正常分诊流程
 - **不认同**：两个 issue 相关但不是一回事，继续正常分诊
 
@@ -91,7 +89,7 @@ interface ThemeConfig {
 
 1. 维护者判定某项功能请求在范围之外
 2. 检查是否已有匹配的 `.out-of-scope/` 文件
-3. 有：把新 issue 追加到 "Prior requests" 列表
+3. 有：把新 issue 追加到 "历史请求" 列表
 4. 没有：新建文件，写入概念名、决定、理由和第一条历史请求
 5. 在 issue 上发一条评论，解释这个决定并提到对应的 `.out-of-scope/` 文件
 6. 给 issue 打上 `wontfix` 标签并关闭

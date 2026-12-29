@@ -34,9 +34,9 @@ description: 创建能通过 lint（静态检查）的练习目录结构，包�
 搭骨架时，创建一个最小的 readme，包含标题和一句描述：
 
 ```md
-# Exercise Title
+# 练习标题
 
-Description here
+描述写在这里
 ```
 
 如果子目录里有代码，还需要一个 `main.ts`（超过 1 行）。但对于骨架来说，只有 readme 的练习也可以。

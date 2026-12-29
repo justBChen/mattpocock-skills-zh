@@ -38,9 +38,9 @@
 
 供 `/wayfinder` 使用。**地图**是一个 issue，**子** issue 是它的工单。
 
-- **地图**：一个打了 `wayfinder:map` 标签的 issue，正文承载 Notes / Decisions-so-far / Fog 三部分。`glab issue create --label wayfinder:map`。（在带原生 epic 功能的 GitLab 付费档位上，也可以用 epic 承载地图；打标签的 issue 在任何档位都能用。）
+- **地图**：一个打了 `wayfinder:map` 标签的 issue，正文承载备注 / 已做的决定 / 尚未明确三部分。`glab issue create --label wayfinder:map`。（在带原生 epic 功能的 GitLab 付费档位上，也可以用 epic 承载地图；打标签的 issue 在任何档位都能用。）
 - **子工单**：一个 issue，描述顶部写 `Part of #<map>`，与地图建立关联（`glab issue create --linked-issues <map> --link-type relates_to`），标签为 `wayfinder:<type>`（`research` / `prototype` / `grilling` / `task`）。认领之后，工单指派给主导的开发者。
 - **阻塞关系（Blocking）**：用 GitLab 的**原生阻塞链接**，这是标准的、界面上可见的表示方式。通过 `/blocked_by #<n>` 快捷指令添加，以评论形式发出（`glab issue note <child> --message "/blocked_by #<blocker>"`）。原生阻塞链接是 Premium/Ultimate 档位的功能；免费档（或功能不可用）时，退回在描述顶部写一行 `Blocked by: #<n>, #<n>`。所有阻塞方都关闭后，这张票就解除阻塞。
 - **前沿查询**：用 `glab api projects/:id/issues/<map>/links` 列出地图的子工单，保留带 `wayfinder:<type>` 标签的未关闭 issue；剔除有未关闭阻塞方的（原生 `blocked_by` 链接指向未关闭 issue，用 `glab api projects/:id/issues/<child-iid>/links` 查；或 `Blocked by` 行里有未关闭 issue），以及有指派人的；按地图顺序第一个中选。
 - **认领**：`glab issue update <n> --assignee @me`，这是本次会话的第一笔写操作。
-- **办结**：`glab issue note <n> --message "<answer>"`，然后 `glab issue close <n>`，再在地图的 `## Decisions so far` 标题下加一条上下文指针（要点加链接）。
+- **办结**：`glab issue note <n> --message "<answer>"`，然后 `glab issue close <n>`，再在地图的 `## 已做的决定` 标题下加一条上下文指针（要点加链接）。
