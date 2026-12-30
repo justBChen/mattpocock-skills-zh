@@ -2,7 +2,7 @@
 
 本目录内容译自上游仓库 [mattpocock/skills](https://github.com/mattpocock/skills)（MIT 协议），本中文版仓库为 [justBChen/mattpocock-skills-zh](https://github.com/justBChen/mattpocock-skills-zh)。
 
-Beta 阶段。这些技能是有意公开的：拿去用，坏了什么告诉我。在它们毕业进入稳定分组之前，它们不进插件、不进顶层 README，没有文档页面，并且可能不打招呼就变更或消失。
+Beta 阶段。这些技能是有意公开的：拿去用，坏了什么告诉我。在它们毕业、进入稳定分组之前，不会进插件，不会进顶层 README，也没有文档页面，而且可能不打招呼就改动或消失。
 
 插件不会带上这些技能。想装某一个，直接安装：
 

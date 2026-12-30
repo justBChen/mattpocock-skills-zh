@@ -2,7 +2,7 @@
 
 ## 好测试
 
-**集成风格**：透过真实接口测试，不 mock 内部部件。
+**集成风格**：走真实接口做测试，不 mock 内部部件。
 
 ```typescript
 // GOOD: Tests observable behavior
@@ -60,7 +60,7 @@ test("createUser makes user retrievable", async () => {
 });
 ```
 
-**同义反复的测试**：期望值复述了实现，测试天生通过。
+**同义反复的测试**：期望值把实现又复述了一遍，测试天生就能通过。
 
 ```typescript
 // BAD: Expected value is recomputed the way the code computes it

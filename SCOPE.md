@@ -1,6 +1,6 @@
 # 收录范围
 
-本仓库是我每天使用的技能集合。它是精心筛选过的：欢迎提想法，但每个想法都按下面的标准评判。issue（问题单）只用于跟踪对技能的修改。疑问和讨论请去 [GitHub Discussions](https://github.com/mattpocock/skills/discussions)。
+本仓库是我每天使用的技能集合，收录是精心筛选过的：欢迎提想法，但每个想法都按下面的标准评判。issue（问题单）只用于跟踪对技能的修改。疑问和讨论请去 [GitHub Discussions](https://github.com/mattpocock/skills/discussions)。
 
 ## 标准
 

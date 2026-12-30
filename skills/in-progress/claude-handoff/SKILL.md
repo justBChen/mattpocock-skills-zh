@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 为当前对话写一份交接摘要，让一个全新的代理能接着干。把它保存到用户操作系统的临时目录，然后启动一个后台代理，把这份摘要作为它的提示词注入：`claude --bg --name "<descriptive name>" -- "$(cat <summary file>)"`。以文件方式传入可以避免 shell 执行摘要里的反引号或展开其中的 `$`。后台代理在当前工作目录启动并立即返回；用户用 `claude agents` 管理它。
 
-始终传 `-n`/`--name` 并配一个有描述性的名字（例如 `--name "Fix login bug"`）；它设置任务列表、会话选择器和终端标题里显示的名称。
+始终传 `-n`/`--name` 并配一个有描述性的名字（例如 `--name "Fix login bug"`）；这个名字会显示在任务列表、会话选择器和终端标题里。
 
 在摘要里包含一个"建议技能"（suggested skills）小节，写明下一个代理应当用 Skill 工具调用哪些技能。
 

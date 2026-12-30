@@ -1,6 +1,6 @@
 # 参与贡献
 
-每个 issue（问题单）都按 [`SCOPE.md`](./SCOPE.md) 里的标准来评判。请先读它。
+每个 issue（问题单）都按 [`SCOPE.md`](./SCOPE.md) 里的标准评判，提之前先读它。
 
 ## 每类请求去哪里提
 
@@ -9,10 +9,10 @@
 | 某个技能的 bug | [Bug issue](https://github.com/mattpocock/skills/issues/new?template=bug.yml) |
 | 对现有技能的修改 | [想法或反馈 issue](https://github.com/mattpocock/skills/issues/new?template=idea.yml) |
 | 一个疑问，或"我该怎么……" | [讨论区：问答](https://github.com/mattpocock/skills/discussions/categories/q-a) |
-| 新技能的点子，或想捐赠一个技能 | [讨论区：想法](https://github.com/mattpocock/skills/discussions/categories/ideas) |
+| 新技能的点子，或想捐一个技能进来 | [讨论区：想法](https://github.com/mattpocock/skills/discussions/categories/ideas) |
 | 对其他宿主环境（harness，指运行技能的 AI 工具）或问题跟踪器的支持 | 先读 [`.out-of-scope/`](./.out-of-scope)，再去[讨论区：想法](https://github.com/mattpocock/skills/discussions/categories/ideas) |
 
-拉取请求只对协作者开放，所以请改为在 issue 里描述你的修法。
+拉取请求只对协作者开放，你的修法请写进 issue 里。
 
 ## 用 AI 写的 issue
 

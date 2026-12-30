@@ -16,11 +16,11 @@
 
 这是我每天用来做真正工程工作的代理技能（agent skills），不是凭感觉让 AI 随手生成代码用的。
 
-开发真正的应用很难。GSD、BMAD、Spec-Kit 这类框架式方法试图靠接管流程来帮忙。但这样做的同时，它们拿走了你的控制权，流程自身出了问题也很难排查。
+开发真正的应用很难。GSD、BMAD、Spec-Kit 这类框架式方法的帮忙方式是接管整个流程，代价是你的控制权没了，流程自己出了问题也很难排查。
 
-这套技能的设计目标是：小、容易改、能组合。它们能配合任何模型使用。它们建立在几十年的工程经验之上。随便动手改，把它们变成你自己的东西，用得开心。
+这套技能的设计目标是：小、容易改、能组合。任何模型都能配合使用，背后是几十年的工程经验。随便动手改，把它们变成你自己的东西，用得开心。
 
-如果你想跟进这些技能的变化，以及我之后新写的技能，可以和另外约 60,000 名开发者一起订阅我的邮件列表：
+想跟进这些技能的变化，以及我之后新写的技能，可以订阅我的邮件列表，和另外约 60,000 名开发者一起：
 
 [订阅邮件列表](https://www.aihero.dev/s/skills-newsletter)
 
@@ -97,7 +97,7 @@ npx skills@latest add justBChen/mattpocock-skills-zh -a <agent>  # cursor, openc
 
 安装器询问要装哪些技能时，记得包含 `setup-matt-pocock-skills`。更新时运行 `npx skills@latest update`；要拿到新增的技能，重新运行 `add`。
 
-要安装某个提交时点的技能原样，把安装器版本固定住，并使用完整 SHA：
+想一字不差地装上某个提交时点的技能，就把安装器版本固定住，并使用完整 SHA：
 
 ```bash
 npx skills@1.10.1 add https://github.com/justBChen/mattpocock-skills-zh/tree/<full-sha>/skills/engineering/domain-modeling --copy
@@ -119,7 +119,7 @@ npx skills@1.10.1 add https://github.com/justBChen/mattpocock-skills-zh/tree/<fu
 
 ## 为什么会有这些技能
 
-我写这套技能，是为了修复我在 Claude Code、Codex 和其他编码代理身上常见到的几种失败模式。
+我写这套技能，是想解决在 Claude Code、Codex 和其他编码代理身上反复见到的几种失败模式。
 
 ### #1：代理没做出我想要的东西
 
@@ -127,16 +127,16 @@ npx skills@1.10.1 add https://github.com/justBChen/mattpocock-skills-zh/tree/<fu
 >
 > David Thomas 与 Andrew Hunt，[The Pragmatic Programmer](https://www.amazon.co.uk/Pragmatic-Programmer-Anniversary-Journey-Mastery/dp/B0833F1T3V)
 
-**问题所在**。软件开发里最常见的失败模式是理解不一致。你以为开发者明白你想要什么。然后你看到他们做出来的东西，才发现对方根本没理解你。
+**问题所在**。软件开发里最常见的失败模式是理解不一致。你以为开发者听懂了你要什么，等看到做出来的东西，才发现对方根本没理解你。
 
-AI 时代也一样。你和代理之间存在一条沟通鸿沟。修复办法是**拷问会话**（grilling session，让代理就你要构建的东西逐条向你详细提问）。
+AI 时代也一样。你和代理之间隔着一条沟通鸿沟。解法是**拷问会话**（grilling session，让代理就你要构建的东西逐条向你详细提问）。
 
-**修复办法**是使用：
+**修复办法**是用这两个技能：
 
 - [`/grill-me`](./skills/productivity/grill-me/SKILL.md)：用于非编码场景
-- [`/grill-with-docs`](./skills/engineering/grill-with-docs/SKILL.md)：与 [`/grill-me`](./skills/productivity/grill-me/SKILL.md) 相同，但附带更多功能（见下文）
+- [`/grill-with-docs`](./skills/engineering/grill-with-docs/SKILL.md)：和 [`/grill-me`](./skills/productivity/grill-me/SKILL.md) 一样，但功能更多（见下文）
 
-这是我最受欢迎的两个技能。它们帮你在动手之前和代理达成一致，并促使你深入思考要做的改动。_每一次_要做改动时都用它们。
+这是我最受欢迎的两个技能。它们帮你在动手之前和代理达成一致，也会逼你把要做的改动想透。_每一次_要做改动时都用它们。
 
 ### #2：代理太啰嗦
 
@@ -146,7 +146,7 @@ AI 时代也一样。你和代理之间存在一条沟通鸿沟。修复办法�
 
 **问题所在**：项目开始时，开发者和他们服务的对象（领域专家）通常说的不是同一种语言。
 
-我在自己的代理身上感受到同样的矛盾。代理通常被直接丢进项目，被要求边干边弄懂行话。于是一个词能说清的事，它要用二十个词。
+我自己的代理身上也有同样的问题。代理通常一进项目就被要求边干边弄懂行话。于是一个词能说清的事，它要用二十个词。
 
 **修复办法**是一套共享语言：一份帮助代理解读项目内行话的文档。
 
@@ -155,16 +155,16 @@ AI 时代也一样。你和代理之间存在一条沟通鸿沟。修复办法�
 示例
 </summary>
 
-这是来自我的 `course-video-manager` 仓库的一份[词汇表](https://github.com/mattpocock/course-video-manager/blob/076a5a7a182db0fe1e62971dd7a68bcadf010f1c/CONTEXT.md)示例（在那个固定的提交上它还叫 `CONTEXT.md`，早于技能给这份约定文档改名之前）。哪一句更容易读？
+这是来自我的 `course-video-manager` 仓库的一份[词汇表](https://github.com/mattpocock/course-video-manager/blob/076a5a7a182db0fe1e62971dd7a68bcadf010f1c/CONTEXT.md)示例（在那个固定的提交上它还叫 `CONTEXT.md`，那时技能还没给这份约定文档改名）。哪一句更容易读？
 
 - **改名前**："当课程某个章节里的一节课被'落实'（即在文件系统中分到一个位置）时，会出一个问题"
 - **改名后**："物化级联出了一个问题"
 
-这种简洁会在一次次的会话里持续带来回报。
+这种简洁会在之后一次次会话里持续给你省事。
 
 </details>
 
-这个能力内置在 [`/grill-with-docs`](./skills/engineering/grill-with-docs/SKILL.md) 里。它是一场拷问会话，但同时帮你和 AI 建立共享语言，并把难以解释的决定写进 ADR（架构决策记录）。
+这个能力内置在 [`/grill-with-docs`](./skills/engineering/grill-with-docs/SKILL.md) 里。它就是一场拷问会话，同时帮你和 AI 建立共享语言，把难以解释的决定写进 ADR（架构决策记录）。
 
 这招有多强，很难用语言说清。它可能是整个仓库里最出色的一项技术。自己试试就知道。
 
@@ -181,17 +181,17 @@ AI 时代也一样。你和代理之间存在一条沟通鸿沟。修复办法�
 >
 > David Thomas 与 Andrew Hunt，[The Pragmatic Programmer](https://www.amazon.co.uk/Pragmatic-Programmer-Anniversary-Journey-Mastery/dp/B0833F1T3V)
 
-**问题所在**：假设你和代理已经就要构建什么达成了一致。如果代理写出来的东西_仍然_很糟糕，怎么办？
+**问题所在**：假设你和代理已经商量好要构建什么。如果代理写出来的东西_仍然_很糟糕，怎么办？
 
-这时候要检查你的反馈回路。如果没有关于代码实际运行情况的反馈，代理就是在盲干。
+这时候该检查你的反馈回路了。没有关于代码实际运行情况的反馈，代理就是在盲干。
 
-**修复办法**：你需要常规的那几套反馈回路：静态类型、浏览器访问和自动化测试。
+**修复办法**：把常规的几套反馈回路配齐：静态类型、浏览器访问和自动化测试。
 
-对自动化测试来说，红绿重构循环至关重要。代理先写一个会失败的测试，然后把这个失败的测试变通过。这能给代理提供稳定的反馈，产出的代码会好得多。
+自动化测试这块，红绿重构循环是关键。代理先写一个会失败的测试，然后把这个失败的测试变通过。这能给代理提供稳定的反馈，产出的代码会好得多。
 
-我写了一个 **[`/tdd`](./skills/engineering/tdd/SKILL.md) 技能**，可以放进任何项目。它鼓励红绿重构流程，并就什么是好测试、什么是坏测试给代理大量指导。
+我写了一个 **[`/tdd`](./skills/engineering/tdd/SKILL.md) 技能**，可以放进任何项目。它鼓励红绿重构流程，还花大量篇幅教代理分清好测试和坏测试。
 
-针对调试，我还写了一个 **[`/diagnosing-bugs`](./skills/engineering/diagnosing-bugs/SKILL.md)** 技能，把调试的最佳实践包装成一个有纪律的循环，每个阶段设卡把关。
+调试方面，我还写了一个 **[`/diagnosing-bugs`](./skills/engineering/diagnosing-bugs/SKILL.md)** 技能，把调试的最佳实践包装成一个有纪律的循环，每个阶段设卡把关。
 
 ### #4：我们做出了一团大泥球
 
@@ -203,19 +203,19 @@ AI 时代也一样。你和代理之间存在一条沟通鸿沟。修复办法�
 >
 > John Ousterhout，[A Philosophy Of Software Design](https://www.amazon.co.uk/Philosophy-Software-Design-2nd/dp/173210221X)
 
-**问题所在**：多数用代理构建的应用复杂且难以修改。因为代理能大幅加快写代码的速度，它们同时也在加速软件的熵增。代码库变复杂的速度前所未有。
+**问题所在**：多数用代理构建的应用又复杂又难改。代理大幅加快了写代码的速度，同时也在加速软件的熵增。代码库变复杂的速度前所未有。
 
-**修复办法**是一种完全不同的 AI 辅助开发思路：真正关心代码的设计。
+**修复办法**是换一种 AI 辅助开发的思路：真正关心代码的设计。
 
 这个思路内置在这套技能的每一层：
 
 - [`/to-spec`](./skills/engineering/to-spec/SKILL.md) 在生成规格文档之前，会先追问你要动哪些模块
 
-更关键的是 [`/improve-codebase-architecture`](./skills/engineering/improve-codebase-architecture/SKILL.md)，它扫描代码库、找出可以做深的地方，并把候选项交到你手上。我建议每隔几天就在你的代码库上运行一次。它的职责是排查和报告，不是替你抢救：在一个真正老旧的代码库上，它能找出真实的候选项，但不会替你把泥球解开。
+更关键的是 [`/improve-codebase-architecture`](./skills/engineering/improve-codebase-architecture/SKILL.md)，它扫描代码库、找出可以做深的地方，把候选项摆到你面前。我建议每隔几天就在你的代码库上运行一次。它的职责是排查和报告，不是替你抢救：在一个真正老旧的代码库上，它能找出真实的候选项，但不会替你把泥球解开。
 
 ### 小结
 
-软件工程基本功比以往任何时候都更重要。这套技能是我把这些基本功浓缩成可重复实践的最大努力，帮助你交付职业生涯里最好的应用。用得开心。
+软件工程基本功比以往任何时候都更重要。这套技能就是我把这些基本功浓缩成可重复实践的产物，希望帮你交付职业生涯里最好的应用。用得开心。
 
 ## 参考
 
@@ -223,7 +223,7 @@ AI 时代也一样。你和代理之间存在一条沟通鸿沟。修复办法�
 
 ### 工程类（Engineering）
 
-我每天用于编码工作的技能。
+我每天编码时用的技能。
 
 **用户调用**
 
@@ -234,8 +234,8 @@ AI 时代也一样。你和代理之间存在一条沟通鸿沟。修复办法�
 - **[setup-matt-pocock-skills](./skills/engineering/setup-matt-pocock-skills/SKILL.md)**：为工程类技能配置本仓库（问题跟踪器、分诊标签、领域文档布局）。在使用其他工程类技能之前，每个仓库运行一次。
 - **[to-spec](./skills/engineering/to-spec/SKILL.md)**：把当前对话整理成规格文档（spec）并发布到问题跟踪器。不做访谈，只归纳你们已经讨论过的内容。
 - **[to-tickets](./skills/engineering/to-tickets/SKILL.md)**：把任何计划、规格文档或对话拆成一组曳光弹工单（tracer-bullet，指贯通全流程的小工单），每张工单声明它被哪些工单阻塞，可以写成本地文件里的文字，也可以写成真实跟踪器里的原生阻塞关联。
-- **[implement](./skills/engineering/implement/SKILL.md)**：实现规格文档或工单集描述的工作，在预先约定的接缝（seam，指约定好可以插入测试的位置）驱动 `/tdd`，提交之前用 `/code-review` 收尾。
-- **[implement-spec](./skills/engineering/implement-spec/SKILL.md)**：在一条集成分支上实现整份规格文档。把工单当作任务图处理，在就绪前沿（frontier，指依赖已满足、可以开工的那批工单）上并行运行实现子代理以获得最大并发，最后用 `/code-review` 收尾。
+- **[implement](./skills/engineering/implement/SKILL.md)**：实现规格文档或工单集描述的工作，在预先约定的接缝（seam，指约定好可以插入测试的位置）上驱动 `/tdd`，提交之前用 `/code-review` 收尾。
+- **[implement-spec](./skills/engineering/implement-spec/SKILL.md)**：在一条集成分支上实现整份规格文档。把工单当作任务图处理，在就绪前沿（frontier，指依赖已满足、可以开工的那批工单）上并行运行实现子代理，把并发拉满，最后用 `/code-review` 收尾。
 - **[wayfinder](./skills/engineering/wayfinder/SKILL.md)**：规划超出单次代理会话容量的大块工作：在问题跟踪器上建立一张共享的决策工单地图，逐个解决，直到通往目标的路径完全清晰。
 - **[retro](./skills/engineering/retro/SKILL.md)**：会话结束后，对编码代理的环境（代码导航、自动化检查、编码规范、引导文件、工具链）提出改进建议，最严重的排最前。
 
@@ -246,7 +246,7 @@ AI 时代也一样。你和代理之间存在一条沟通鸿沟。修复办法�
 - **[research](./skills/engineering/research/SKILL.md)**：对照高可信度的一手来源调查一个问题，把发现写成带引用的 Markdown 文件放进仓库，以后台代理方式运行。
 - **[tdd](./skills/engineering/tdd/SKILL.md)**：测试驱动开发，走红绿重构循环。按纵向切片逐个构建功能或修复 bug。
 - **[domain-modeling](./skills/engineering/domain-modeling/SKILL.md)**：主动构建并打磨项目的领域模型：对照词汇表质疑术语，用边界场景做压力测试，并就地更新 `GLOSSARY.md` 和 ADR。
-- **[codebase-design](./skills/engineering/codebase-design/SKILL.md)**：设计深模块的共享方法与词汇：把大量行为放进一个小接口之后，放在干净的接缝处，并能通过该接口测试。
+- **[codebase-design](./skills/engineering/codebase-design/SKILL.md)**：为深模块设计共享方法和词汇：把大量行为收进一个小接口，接口安放在干净的接缝处，并且能直接通过这个接口测试。
 - **[code-review](./skills/engineering/code-review/SKILL.md)**：对固定起点以来的差异做双轴评审：**Standards** 轴（是否遵守仓库的编码规范，外加 Fowler 坏味道基线）和 **Spec** 轴（是否忠实实现了源头 issue 或规格文档），由两个并行子代理分别执行，互不污染。
 - **[pr](./skills/engineering/pr/SKILL.md)**：规定拉取请求说明应该长什么样：摘要用能把改动讲清楚的最小呈现形式，附上改动前后可用的证据，并给出合并风险判断（单向门还是双向门，外加影响范围）。
 - **[wizard](./skills/engineering/wizard/SKILL.md)**：生成交互式 bash 向导脚本，带领人完成只有人能做的步骤：开通基础设施资源、设置凭据或 CI 密钥、在陌生的第三方管理后台里操作，或执行一次性迁移和切换。
@@ -257,7 +257,7 @@ AI 时代也一样。你和代理之间存在一条沟通鸿沟。修复办法�
 
 **用户调用**
 
-- **[grill-me](./skills/productivity/grill-me/SKILL.md)**：就一个计划或设计接受不留情面的连续提问，直到设计树的每个分支都有确定答案。
+- **[grill-me](./skills/productivity/grill-me/SKILL.md)**：围绕一个计划或设计接受不留情面的连续提问，直到设计树的每个分支都有确定答案。
 - **[handoff](./skills/productivity/handoff/SKILL.md)**：把当前对话压缩成一份交接文档，让另一个代理能接着干。
 - **[teach](./skills/productivity/teach/SKILL.md)**：跨多次会话教用户一项新技能或新概念，把当前目录当作带状态的教学工作区。
 - **[to-questionnaire](./skills/productivity/to-questionnaire/SKILL.md)**：把你一个人定不了的决策，变成一份 Markdown 问卷，交给唯一能拍板的那个人，可以异步填写，也可以在会议上一起过。它拷问的是发送这件事本身（发给谁、要拿回什么），而不是问题内容。
@@ -265,5 +265,5 @@ AI 时代也一样。你和代理之间存在一条沟通鸿沟。修复办法�
 
 **模型调用**
 
-- **[grilling](./skills/productivity/grilling/SKILL.md)**：就计划、决策或想法对用户展开不留情面的连续提问，直到设计树的每个分支都有确定答案。它是 `grill-me`、`grill-with-docs`、`triage`、`wayfinder` 和 `improve-codebase-architecture` 背后可复用的访谈基础组件。
+- **[grilling](./skills/productivity/grilling/SKILL.md)**：围绕计划、决策或想法对用户展开不留情面的连续提问，直到设计树的每个分支都有确定答案。它是 `grill-me`、`grill-with-docs`、`triage`、`wayfinder` 和 `improve-codebase-architecture` 背后可复用的访谈基础组件。
 - **[writing-for-agents](./skills/productivity/writing-for-agents/SKILL.md)**：为代理编写文档：技能、AGENTS.md/CLAUDE.md，以及任何代理顺着指引会去读的文档。

@@ -1,8 +1,8 @@
 # 以原生 Claude Code 插件发布技能集；推迟原生 Codex 插件
 
-这些技能一直可以通过 [skills.sh](https://skills.sh/mattpocock/skills) 安装（`npx skills add mattpocock/skills`），它把可编辑的技能文件复制进用户的项目，支持 Claude Code、Codex 以及其他遵循 Agent-Skills 标准的宿主环境（harness，指运行技能的 AI 工具）。一个反复出现的请求是**开箱即用**的分发方式：把整套技能当作只读、始终最新的包来订阅，而不是自己持有一份可改的副本。原生插件系统提供的正是这种能力。
+这些技能一直可以通过 [skills.sh](https://skills.sh/mattpocock/skills) 安装（`npx skills add mattpocock/skills`），它把可编辑的技能文件复制进用户的项目，支持 Claude Code、Codex 以及其他遵循 Agent-Skills 标准的宿主环境（harness，指运行技能的 AI 工具）。用户反复提出的一个请求，是**开箱即用**的分发方式：把整套技能当作只读、始终最新的包来订阅，而不是自己持有一份可改的副本。原生插件系统提供的正是这种能力。
 
-我们发布原生 **Claude Code 插件**，并且暂时**推迟**原生 **Codex 插件**。这个取舍是被两个生态的插件清单挑选技能的方式，与本仓库分类目录布局之间的冲突逼出来的。
+我们发布原生 **Claude Code 插件**，原生 **Codex 插件**暂时**推迟**。逼出这个取舍的冲突在于：两个生态的插件清单挑选技能的方式，和本仓库的分类目录布局对不上。
 
 ## 约束：分类目录布局与单路径选择的冲突
 
@@ -50,4 +50,4 @@
 
 `@mattpocock` 现在是 Codex、Copilot、VS Code 上的首选路线，代价是 Copilot 需要一次性启用配置。Claude Code 继续用 `claude-plugins-official`（见 2026-08-05 的更新），因为它默认自动更新，且不需要 `marketplace add`。
 
-上文的版本不变式现在适用于每条托管路线。`npm run version` 已经在通过运行 `scripts/sync-plugin-version.mjs` 维护这个不变式。`marketplace.json` 没有 `version` 字段，所以不存在跑偏的可能。
+上文的版本不变式现在适用于每条托管路线。`npm run version` 已经在维护这个不变式，靠的是运行 `scripts/sync-plugin-version.mjs`。`marketplace.json` 没有 `version` 字段，所以不存在跑偏的可能。

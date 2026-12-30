@@ -52,7 +52,7 @@ src/packages/
 
 ### 3. 写入配置
 
-把 [`dependency-cruiser.config.cjs`](./dependency-cruiser.config.cjs) 复制到仓库根目录，命名为 `.dependency-cruiser.cjs`。把 `PACKAGES_ROOT` 设为第 1 步探测到的包根目录。这些规则基于路径深度、与文件扩展名无关，所以其他地方不需要改动。
+把 [`dependency-cruiser.config.cjs`](./dependency-cruiser.config.cjs) 复制到仓库根目录，命名为 `.dependency-cruiser.cjs`。把 `PACKAGES_ROOT` 设为第 1 步探测到的包根目录。这些规则只看路径深度，不看文件扩展名，所以其他地方不用改。
 
 **完成标志：** `.dependency-cruiser.cjs` 已存在，`PACKAGES_ROOT` 正确，四条禁止规则齐全。
 

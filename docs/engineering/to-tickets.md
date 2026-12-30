@@ -2,7 +2,7 @@
 
 `to-tickets` 接过一个计划、一份[规格](https://www.aihero.dev/ai-coding-dictionary/spec)，或者你正在进行的这场对话，把它拆成你事项跟踪器上的一组**[工单](https://www.aihero.dev/ai-coding-dictionary/ticket)**。每张工单声明自己的**阻塞边**（blocking edge）：必须先完成、它才能开工的其他工单。
 
-每张工单都是一颗**[曳光弹](https://www.aihero.dev/tracer-bullets)**（tracer bullet）：一条窄而完整、穿过改动每一层（数据库结构、API、界面、测试）的路径，落地之后马上能单独演示。这就是本技能和"拆工作的直觉办法"的区别，直觉办法是一次切一层、最后再集成。它还把每张工单的大小控制在一个全新[上下文窗口](https://www.aihero.dev/ai-coding-dictionary/context-window)装得下的范围内，因为接手工单的是一个从没见过你的规格的[会话](https://www.aihero.dev/ai-coding-dictionary/session)。
+每张工单都是一颗**[曳光弹](https://www.aihero.dev/tracer-bullets)**（tracer bullet）：一条窄而完整、穿过改动每一层（数据库结构、API、界面、测试）的路径，落地之后马上能单独演示。这就是本技能和"拆工作的直觉办法"的区别：直觉办法是一次切一层、最后再集成。它还把每张工单的大小控制在一个全新[上下文窗口](https://www.aihero.dev/ai-coding-dictionary/context-window)装得下的范围内，因为接手工单的是一个从没见过你的规格的[会话](https://www.aihero.dev/ai-coding-dictionary/session)。
 
 ## 什么时候用它
 
@@ -16,7 +16,7 @@
 | 什么都还没决定 | [grill-with-docs](https://aihero.dev/skills-grill-with-docs)，然后 [to-spec](https://aihero.dev/skills-to-spec) |
 | 一张 [wayfinder](https://aihero.dev/skills-wayfinder) 地图已经清空 | 先 [to-spec](https://aihero.dev/skills-to-spec) 收拢地图，然后 `/to-tickets` |
 
-`to-tickets` 产出的工单天生就是代理可接的状态。别再对它们跑 [triage](https://aihero.dev/skills-triage)。triage 是给从别人那里进来的工作用的。
+`to-tickets` 产出的工单天生就是代理可接的状态，别再对它们跑 [triage](https://aihero.dev/skills-triage)：triage 是给从别人那里进来的工作用的。
 
 ## 前置条件
 
@@ -28,7 +28,7 @@
 
 这是人们最常违反的规则。一个团队跑过一叠按层切的 26 张工单（语料、生产者、聚合器、选择器），每关一张工单平均花了大约二十次代理运行，其中约四分之三是返工。他们自己的事后复盘把每一类失败都追到了横向切片上，而不是实现上。
 
-发布任何东西之前有两件事发生。`to-tickets` 先找预重构（prefactoring，即"先让改动变容易，再做那个容易的改动"的原则），把那部分工作排在最前。然后把拆分结果作为一个编号清单摆给你，并就它考问你：粒度对不对、阻塞边是不是真的、有什么该合并或拆开。你点头之前没有任何东西到达跟踪器，而那个考问环节就是你该提出反对的地方。
+发布任何东西之前有两件事发生。第一，`to-tickets` 先找预重构（prefactoring，即"先让改动变容易，再做那个容易的改动"的原则），把那部分工作排在最前。第二，它把拆分结果作为一个编号清单摆给你，就它考问你：粒度对不对、阻塞边是不是真的、有什么该合并或拆开。你点头之前没有任何东西到达跟踪器，而那个考问环节就是你该提出反对的地方。
 
 ## 阻塞边
 
@@ -39,7 +39,7 @@
 | 本地 markdown | `.scratch/<feature>/issues/<NN>-<slug>.md` 每张工单一个文件里的文字，按阻塞者优先编号 | 从上往下，手工做 |
 | 真跟踪器（GitHub、Linear） | 原生阻塞链接，或者跟踪器有子 issue 时用子 issue | 阻塞项全部完成的工单都在**前沿**上，谁都可以领 |
 
-无论哪种方式，阻塞边都写在工单里。跟踪器只决定有没有东西能并行地利用它们。`to-tickets` 产出这份产物；怎么跑它（一次一个会话，或者一支舰队）是你的事，不是技能的事。
+无论哪种方式，阻塞边都写在工单里，跟踪器只决定有没有东西能并行地利用它们。`to-tickets` 产出这份产物；怎么跑它（一次一个会话，或者一支舰队）是你的事，不是技能的事。
 
 ## 大范围重构的例外
 
@@ -56,10 +56,10 @@
 ## 常见问题
 
 **它为一个三行改动产出了十二张工单。**
-过度拆分是本技能被报告最多的问题，很多用户都碰到过。[模型](https://www.aihero.dev/ai-coding-dictionary/model)默认切到原子单位，丢掉了让这些小块有意义的分组。考问环节就是你修这个的地方。让它合并工单，它就合并。还有一个下限：整个改动装得进一个上下文窗口的话，你根本不需要本技能。直接去 [implement](https://aihero.dev/skills-implement)。
+过度拆分是本技能被报告最多的问题，很多用户都碰到过。[模型](https://www.aihero.dev/ai-coding-dictionary/model)默认切到原子单位，丢掉了让这些小块有意义的分组。考问环节就是你修这个的地方：让它合并工单，它就合并。还有一个下限：整个改动装得进一个上下文窗口的话，你根本不需要本技能，直接去 [implement](https://aihero.dev/skills-implement)。
 
 **工单出来是一层一张：数据库结构全在一张里，API 全在另一张里。**
-这正是纵向切片规则写来防的失败，技能有时还是会产出它。在考问环节抓它，每张工单问一个问题：这张做完我能演示什么？答不上来的工单就是横向切片。有人为此给每张工单加一行"演示路径"，报告说这能把模型推向纵向切片。
+这正是纵向切片规则写来防的失败，技能有时还是会产出它。在考问环节抓它：每张工单问一个问题，这张做完我能演示什么？答不上来的工单就是横向切片。有人为此给每张工单加一行"演示路径"，报告说这能把模型推向纵向切片。
 
 **在 GitHub 上，工单没有被创建成规格 issue 的子 issue。**
 这个问题跨十几次运行、好几个模型被报告过，[记录最全的是 issue #554](https://github.com/mattpocock/skills/issues/554)。已修复：`to-tickets` 现在把每张工单做成其源头 issue 的子 issue，GitHub 跟踪器模板给出了命令（`gh issue create --parent <n>`，需要 `gh` 2.94 以上）。重跑 [setup-matt-pocock-skills](https://aihero.dev/skills-setup-matt-pocock-skills) 来刷新旧的 `docs/agents/issue-tracker.md`。
@@ -71,13 +71,13 @@
 写过，那是个缺陷。单个共享文件在并行代理写入时还会造成竞态。本地模式现在是每张工单一个文件，放在 `.scratch/<feature-slug>/issues/<NN>-<slug>.md`，按依赖顺序，和本地跟踪器模板已经描述的布局一致。`NN` 前缀是一个真正的工单 ID，所以 `/implement 03` 可以用，不用重打一长串标题。
 
 **它读我的规格时不停截断。**
-一份非常大的规格可能超出跟踪器 issue 能干净返回的范围。没有本地副本可退，代理就一遍遍花[工具调用](https://www.aihero.dev/ai-coding-dictionary/tool-call)取碎片，永远到不了结尾。别在 `/to-spec` 和 `/to-tickets` 之间[清空](https://www.aihero.dev/ai-coding-dictionary/clearing)或[压缩](https://www.aihero.dev/ai-coding-dictionary/compaction)上下文。在同一个上下文窗口里连着跑，代理就不用再把规格取回来。
+一份非常大的规格可能超出跟踪器 issue 能干净返回的范围。没有本地副本可退，代理就一遍遍花[工具调用](https://www.aihero.dev/ai-coding-dictionary/tool-call)取碎片，永远到不了结尾。绕法同样是别在 `/to-spec` 和 `/to-tickets` 之间[清空](https://www.aihero.dev/ai-coding-dictionary/clearing)或[压缩](https://www.aihero.dev/ai-coding-dictionary/compaction)上下文：在同一个上下文窗口里连着跑，代理就不用再把规格取回来。
 
 **验收标准什么都没考核：有些在任何工作开始之前就通过了。**
-模板要求写标准，但对"标准能不能失败"只字未提，所以这会发生。三种形状反复出现：一条在基线提交上就已经为真的标准、一条只有另一张工单的工作才能满足的标准、一条复述需求而不是从产物推出来的标准。纵向切片能防住大部分，因为交付新行为的切片按构造在基线提交上就是失败的。手工检查仍然值得做。对每条标准，说出那个能证明它为假的观察结果，并确认它在实现者起步的那个提交上是失败的。
+模板要求写标准，但对"标准能不能失败"只字未提，所以这会发生。三种形状反复出现：一条在基线提交上就已经为真的标准、一条只有另一张工单的工作才能满足的标准、一条复述需求而不是从产物推出来的标准。纵向切片能防住大部分：交付新行为的切片按构造在基线提交上就是失败的。手工检查仍然值得做。对每条标准，说出那个能证明它为假的观察结果，并确认它在实现者起步的那个提交上是失败的。
 
 **工单发布了，我到底怎么跑它们？**
-技能到产物为止，没有自动派发模式。派发是手工的：看看板，数出没有未完成阻塞项的工单有几张，就开几个代理会话。每张工单给一个全新的上下文，工单之间清空。[implement](https://aihero.dev/skills-implement) 跑完时不能可靠地关闭或勾选工单，GitHub 和本地 markdown 都不能，所以工单状态由你自己更新。
+技能到产物为止，没有自动派发模式。派发是手工的：看看板，数出没有未完成阻塞项的工单有几张，就开几个代理会话。每张工单给一个全新的上下文，工单之间清空。注意 [implement](https://aihero.dev/skills-implement) 跑完时不能可靠地关闭或勾选工单，GitHub 和本地 markdown 都不能，所以工单状态由你自己更新。
 
 ## 正常工作的表现
 

@@ -12,7 +12,7 @@
 - **关闭**：`glab issue close <number>`。`glab issue close` 不接受关闭说明，所以先用 `glab issue note <number> --message "..."` 发说明，再关闭。
 - **合并请求**：GitLab 把 PR 叫做 "merge request"（合并请求，简称 MR）。使用 `glab mr create`、`glab mr view`、`glab mr note create` 等：把 `gh pr ...` 里的 `pr` 换成 `mr`，把 `comment --body` 换成 `note create --message`。
 
-仓库信息从 `git remote -v` 推断；在克隆目录里运行时 `glab` 会自动做这件事。
+仓库信息从 `git remote -v` 推断；在克隆目录里运行 `glab` 时，它自己就会推断。
 
 ## 把合并请求当作 triage 入口
 
@@ -24,7 +24,7 @@
 - **列出待 triage 的外部 MR**：`glab mr list -O json`，然后只保留作者不是项目成员或所有者的 MR（外部贡献者的 MR，而不是维护者自己正在做的活）。
 - **评论 / 打标签 / 关闭**：`glab mr note create`、`glab mr update --label` / `--unlabel`、`glab mr close`。
 
-和 GitHub 不同，GitLab 的 issue 和 MR 分开编号，所以只要知道维护者指的是哪个入口，`#42` 就没有歧义。
+和 GitHub 不同，GitLab 的 issue 和 MR 分开编号，所以只要弄清楚维护者指的是 issue 还是 MR，`#42` 就没有歧义。
 
 ## 当技能说"发布到 issue 跟踪器"时
 
@@ -38,9 +38,9 @@
 
 供 `/wayfinder` 使用。**地图**是一个 issue，**子** issue 是它的工单。
 
-- **地图**：一个打了 `wayfinder:map` 标签的 issue，正文承载备注 / 已做的决定 / 尚未明确三部分。`glab issue create --label wayfinder:map`。（在带原生 epic 功能的 GitLab 付费档位上，也可以用 epic 承载地图；打标签的 issue 在任何档位都能用。）
+- **地图**：一个打了 `wayfinder:map` 标签的 issue，正文里放三部分内容：备注 / 已做的决定 / 尚未明确。`glab issue create --label wayfinder:map`。（GitLab 付费档位带原生 epic 功能，也可以用 epic 承载地图；打标签的 issue 在任何档位都能用。）
 - **子工单**：一个 issue，描述顶部写 `Part of #<map>`，与地图建立关联（`glab issue create --linked-issues <map> --link-type relates_to`），标签为 `wayfinder:<type>`（`research` / `prototype` / `grilling` / `task`）。认领之后，工单指派给主导的开发者。
-- **阻塞关系（Blocking）**：用 GitLab 的**原生阻塞链接**，这是标准的、界面上可见的表示方式。通过 `/blocked_by #<n>` 快捷指令添加，以评论形式发出（`glab issue note <child> --message "/blocked_by #<blocker>"`）。原生阻塞链接是 Premium/Ultimate 档位的功能；免费档（或功能不可用）时，退回在描述顶部写一行 `Blocked by: #<n>, #<n>`。所有阻塞方都关闭后，这张票就解除阻塞。
-- **前沿查询**：用 `glab api projects/:id/issues/<map>/links` 列出地图的子工单，保留带 `wayfinder:<type>` 标签的未关闭 issue；剔除有未关闭阻塞方的（原生 `blocked_by` 链接指向未关闭 issue，用 `glab api projects/:id/issues/<child-iid>/links` 查；或 `Blocked by` 行里有未关闭 issue），以及有指派人的；按地图顺序第一个中选。
+- **阻塞关系（Blocking）**：用 GitLab 的**原生阻塞链接**，这是官方标准做法，界面上也看得见。加法是发一条 `/blocked_by #<n>` 快捷指令评论（`glab issue note <child> --message "/blocked_by #<blocker>"`）。原生阻塞链接是 Premium/Ultimate 档位的功能；免费档（或功能不可用）时，退回在描述顶部写一行 `Blocked by: #<n>, #<n>`。所有阻塞方都关闭后，这张票就解除阻塞。
+- **前沿查询**：用 `glab api projects/:id/issues/<map>/links` 列出地图的子工单，保留带 `wayfinder:<type>` 标签的未关闭 issue；剔除有未关闭阻塞方的（原生 `blocked_by` 链接指向未关闭 issue，用 `glab api projects/:id/issues/<child-iid>/links` 查；或 `Blocked by` 行里有未关闭 issue），以及有指派人的；按地图顺序排，取第一个。
 - **认领**：`glab issue update <n> --assignee @me`，这是本次会话的第一笔写操作。
 - **办结**：`glab issue note <n> --message "<answer>"`，然后 `glab issue close <n>`，再在地图的 `## 已做的决定` 标题下加一条上下文指针（要点加链接）。

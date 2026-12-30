@@ -13,7 +13,7 @@ description: 把测试文件里的 `as` 类型断言迁移到 @total-typescript/
 
 测试里用 `as` 的问题：
 
-- 模型被训练成不使用它
+- 模型被训练成不用它
 - 必须手动指定目标类型
 - 故意传错误数据时要写双重断言（`as unknown as Type`）
 

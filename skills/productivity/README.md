@@ -10,7 +10,7 @@
 - **[handoff](./handoff/SKILL.md)**：把当前对话压缩成一份交接文档，让另一个智能体接着干。
 - **[teach](./teach/SKILL.md)**：分多次会话教用户一项新技能或新概念，把当前目录当作带状态的教学工作区。
 - **[to-questionnaire](./to-questionnaire/SKILL.md)**：把你一个人定不了的决策变成一份 Markdown 问卷，交给唯一能定的人（可以异步填写，也可以开会时一起填）。
-- **[wait-what](./wait-what/SKILL.md)**：哪条消息一没看懂就立刻触发它。智能体会补上你缺少的背景，用浅显直白的话和你 `GLOSSARY.md` 里的统一术语重新讲一遍。
+- **[wait-what](./wait-what/SKILL.md)**：哪条消息没看懂，就立刻触发它。智能体会补上你缺少的背景，用浅显直白的话和你 `GLOSSARY.md` 里的统一术语重新讲一遍。
 
 ## 模型可调用
 

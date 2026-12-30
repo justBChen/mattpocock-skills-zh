@@ -16,15 +16,15 @@
 
 ## 当技能说"取回相关工单"时
 
-读取被引用路径上的文件。用户通常会直接给出路径或 issue 编号。
+按引用的路径去读文件。用户通常会直接给出路径或 issue 编号。
 
 ## 寻路操作
 
 供 `/wayfinder` 使用。**地图**是一个文件，每张**子**工单一个文件。
 
-- **地图**：`.scratch/<effort>/map.md`（正文承载备注 / 已做的决定 / 尚未明确三部分）。
+- **地图**：`.scratch/<effort>/map.md`（正文里放三部分内容：备注 / 已做的决定 / 尚未明确）。
 - **子工单**：`.scratch/<effort>/issues/NN-<slug>.md`，编号从 `01` 开始，正文写明问题。一行 `Type:` 记录工单类型（`research` / `prototype` / `grilling` / `task`）；一行 `Status:` 记录 `claimed` / `resolved`。
-- **阻塞关系**：靠顶部一行 `Blocked by: NN, NN`。它列出的所有文件都 `resolved` 后，这张票就解除阻塞。
+- **阻塞关系**：靠顶部一行 `Blocked by: NN, NN`。这行列出的文件全部 `resolved` 之后，这张票就解除阻塞。
 - **前沿**：扫描 `.scratch/<effort>/issues/`，找未办结、未阻塞、未认领的文件；编号最小的中选。
 - **认领**：把 `Status:` 设为 `claimed` 并保存，然后才能开工。
 - **办结**：在 `## Answer` 标题下追加答案，把 `Status:` 设为 `resolved`，再在 `map.md` 的 `## 已做的决定` 标题下加一条上下文指针（要点加链接）。

@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # 配置 Matt Pocock 技能集
 
-为工程技能所依赖的每仓库配置搭好骨架：
+工程技能依赖一套每个仓库自己的配置，这个技能负责把它搭起来：
 
 - **Issue 跟踪器**：issue 存在哪里（默认 GitHub；本地 Markdown 也开箱支持）
 - **Triage 标签**：五个标准 triage 角色各自使用的字符串
@@ -22,10 +22,10 @@ disable-model-invocation: true
 
 - `git remote -v` 和 `.git/config`：这是 GitHub 仓库吗？是哪一个？
 - 仓库根目录的 `AGENTS.md` 和 `CLAUDE.md`：存在吗？其中一个里已经有 `## 智能体技能` 小节了吗？
-- 仓库根目录的 `GLOSSARY.md` 和 `GLOSSARY-MAP.md`，以及旧命名 `CONTEXT.md` / `CONTEXT-MAP.md`。如果旧命名文件存在、并且内容是领域术语表（而不是 `CLAUDE.md` 链接的那个代理上下文文件），主动提出用 `git mv` 把它改成 `GLOSSARY` 命名，并在 `docs/agents/domain.md` 里改写这些名字。
+- 仓库根目录的 `GLOSSARY.md` 和 `GLOSSARY-MAP.md`，以及旧命名 `CONTEXT.md` / `CONTEXT-MAP.md`。如果旧命名文件存在、并且内容是领域术语表（而不是 `CLAUDE.md` 链接的那个代理上下文文件），主动提出用 `git mv` 把它改成 `GLOSSARY` 命名，并把 `docs/agents/domain.md` 里的这些名字一起改掉。
 - `docs/adr/` 和任何 `src/*/docs/adr/` 目录
 - `docs/agents/`：这个技能之前的输出已经存在了吗？
-- `.scratch/`：有这个目录说明本地 Markdown issue 跟踪器的惯例已经在使用中
+- `.scratch/`：有这个目录，说明已经在用本地 Markdown issue 跟踪器了
 - `triage` 技能装了吗？（本技能旁边有 `triage` 技能文件夹，或你的可用技能列表里有 `triage`。）这决定 B 部分要不要跑。
 - DDD（领域驱动设计）意义上的[限界上下文](https://martinfowler.com/bliki/BoundedContext.html)（bounded context，一套领域术语和规则适用的边界）。绝大多数仓库只有一个。
 
@@ -33,7 +33,7 @@ disable-model-invocation: true
 
 总结哪些已存在、哪些缺失。然后按顺序过各个部分。一个部分，一个回答，再过下一个。
 
-每个部分先给出推荐答案，让用户一个词就能接受。只有选择确实存在分岔时才给一行解释；探索阶段已经能确定的部分直接跳过（`triage` 没装就跳过 B 部分，只有一个限界上下文就跳过 C 部分）。
+每个部分先给出推荐答案，让用户一个词就能点头。只有选择确实存在分岔时才给一行解释；探索阶段已经能确定的部分直接跳过（`triage` 没装就跳过 B 部分，只有一个限界上下文就跳过 C 部分）。
 
 **A 部分：Issue 跟踪器。**
 
@@ -46,7 +46,7 @@ disable-model-invocation: true
 - **本地 Markdown**：issue 以文件形式存在本仓库的 `.scratch/<feature>/` 下（适合个人项目或没有远端的仓库）
 - **其他**（Jira、Linear 等）：请用户用一段话描述工作流程；技能会把它记录为自由格式的文字
 
-把选择写进 `docs/agents/issue-tracker.md`。GitHub 和 GitLab 模板带有一个"把 PR 当作请求入口"的开关，默认**关**。保持关闭：想让外部 PR 进入 triage 队列的用户，以后可以自己改文件里的这个开关。
+把选择写进 `docs/agents/issue-tracker.md`。GitHub 和 GitLab 模板带有一个"把 PR 当作请求入口"的开关，默认**关**。就让它保持关着：想让外部 PR 进 triage 队列的用户，以后自己改文件里的这个开关就行。
 
 GitHub 或 GitLab 跟踪器需要一个能连上的仓库。用户选了其中之一、但没有任何 `git remote` 指向该主机时，先向用户要仓库 URL 并接好线（需要时先 `git init`，再 `git remote add origin <url>`），然后才继续。完成的标志是在本目录里运行 `gh repo view` / `glab repo view` 能打印出项目信息；打印不出来就停下，告诉用户缺什么。
 
@@ -105,7 +105,7 @@ GitLab 场景下，`### Issue 跟踪器` 的摘要末尾加一句："用 `pr` �
 
 只有 `triage` 装了、B 部分跑过，才写入 `### Triage 标签` 子块和 `docs/agents/triage-labels.md`。没装时两者都省略。
 
-B 部分在 GitHub 或 GitLab 上跑过时，为跟踪器缺少的每个已配置标签执行创建（`gh label create` / `glab label create`）。
+B 部分在 GitHub 或 GitLab 上跑过时，对照配好的标签，跟踪器里缺哪个就建哪个（`gh label create` / `glab label create`）。
 
 然后以本技能文件夹里的种子模板为起点写入各文档文件：
 
@@ -115,7 +115,7 @@ B 部分在 GitHub 或 GitLab 上跑过时，为跟踪器缺少的每个已配�
 - [triage-labels.md](./triage-labels.md)：标签映射（仅当 `triage` 已安装）
 - [domain.md](./domain.md)：领域文档消费规则加布局
 
-"其他"类 issue 跟踪器则根据用户的描述从零写 `docs/agents/issue-tracker.md`。
+选了"其他"类 issue 跟踪器，就照着用户的描述从零写 `docs/agents/issue-tracker.md`。
 
 ### 5. 完成
 

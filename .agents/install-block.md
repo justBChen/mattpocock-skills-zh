@@ -4,7 +4,7 @@
 
 ## 托管安装优先
 
-把能自动更新的安装方式放在最前。只有当某个代理工具没有这类安装方式时，才退回 skills.sh，并标注"手动更新"。只有当用户不用运行任何命令就能获得更新时，才可以把一条路线称为托管路线。一次性的启用配置写在对应安装命令旁边。永远不承诺"即时"更新。
+把能自动更新的安装方式放在最前。只有当某个代理工具没有这类安装方式时，才退回 skills.sh，并标注"手动更新"。一条路线要能叫托管路线，用户必须不用运行任何命令就能拿到更新。一次性的启用配置写在对应安装命令旁边。永远不承诺"即时"更新。
 
 Claude Code 从它的官方市场 `claude-plugins-official` 安装。其他每条托管路线都从本仓库自带的市场清单安装，即 `.claude-plugin/marketplace.json` 和 `plugin.json`。这些路线只在 `plugin.json` 里的 `version` 变化时才重新安装。Release 工作流会运行 `npm run version`，该命令从 `package.json` 复制版本号字段，所以 "chore: version skills" 这个 PR 合并后用户就能拿到新版本。
 
@@ -88,7 +88,7 @@ gemini skills install https://github.com/mattpocock/skills.git --path skills/pro
 
 ## 其他所有代理工具，或需要可编辑文件（skills.sh）
 
-`-a` 参数用于预选代理工具。注释里列出的每个代理工具都在 2026-10-07 实测过。优先用 skills.sh，而不是各代理工具自己的仓库安装器（例如 `amp skill add` 或 `pi install git:…`），因为那些安装器会把 `misc/` 和 `in-progress/` 也一起装进来。`npx skills update` 会跳过 `add` 之后上游新增的技能，所以这个安装块告诉用户要重新运行 `add`。
+`-a` 参数用来预先选定代理工具。注释里列出的每个代理工具都在 2026-10-07 实测过。优先用 skills.sh，而不是各代理工具自己的仓库安装器（例如 `amp skill add` 或 `pi install git:…`），因为那些安装器会把 `misc/` 和 `in-progress/` 也一起装进来。`npx skills update` 会跳过 `add` 之后上游新增的技能，所以这个安装块告诉用户要重新运行 `add`。
 
 <canonical-block name="other-agents">
 
